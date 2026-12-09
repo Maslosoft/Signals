@@ -5,7 +5,10 @@ use Maslosoft\Signals\Application\Application;
 
 date_default_timezone_set('UTC');
 
-if (file_exists(__DIR__.'/vendor/autoload.php')) {
+// Composer's binary proxy supplies the consuming project's autoloader even for symlinked installs.
+if (isset($GLOBALS['_composer_autoload_path'])) {
+    require_once $GLOBALS['_composer_autoload_path'];
+} elseif (file_exists(__DIR__.'/vendor/autoload.php')) {
     require_once(__DIR__.'/vendor/autoload.php');
 } elseif (file_exists(__DIR__.'/../../autoload.php')) {
     require_once __DIR__ . '/../../autoload.php';

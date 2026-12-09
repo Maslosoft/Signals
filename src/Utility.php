@@ -45,6 +45,7 @@ class Utility
 		$this->signal = $signal;
 	}
 
+	/** @return bool Whether the configured writer saved the generated definitions. */
 	public function generate()
 	{
 		$extractor = $this->signal->getExtractor();
@@ -54,7 +55,7 @@ class Utility
 		{
 			$this->paths = $extractor->getPaths();
 		}
-		$this->signal->getIO()->write($data);
+		return $this->signal->getIO()->write($data);
 	}
 
 	public function getPaths()

@@ -57,8 +57,7 @@ EOT;
 			$signal->setLogger(new Logger($output));
 		}
 
-		(new Utility($signal))->generate();
-		return 1;
+		return (new Utility($signal))->generate() ? 0 : 1;
 	}
 
 	/**
