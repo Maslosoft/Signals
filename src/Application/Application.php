@@ -18,6 +18,7 @@ use Maslosoft\Signals\Application\Commands\BuildCommand;
 use Maslosoft\Signals\Application\Commands\PreviewCommand;
 use Maslosoft\Signals\Signal;
 use Symfony\Component\Console\Application as ConsoleApplication;
+use function method_exists;
 
 /**
  * SignalsApplication
@@ -41,8 +42,26 @@ LOGO;
 	public function __construct()
 	{
 		parent::__construct('Signals', (new Signal)->getVersion());
-		$this->add(new BuildCommand());
-		$this->add(new PreviewCommand());
+        $commands = [
+            new BuildCommand(),
+            new PreviewCommand()
+        ];
+
+        // Provide compatibility with older and newer Symfony console API
+        if(method_exists($this, 'add'))
+        {
+            foreach($commands as $command)
+            {
+                $this->add($command);
+            }
+        }
+        elseif(method_exists($this, 'addCommand'))
+        {
+            foreach($commands as $command)
+            {
+                $this->addCommand($command);
+            }
+        }
 	}
 
 	public function getHelp(): string
