@@ -49,8 +49,8 @@
     },
     "require-dev": {
         "roave/security-advisories": "dev-latest",
-        "codeception/codeception": "^5",
-        "codeception/module-asserts": "^3",
+        "codeception/codeception": "^4.2 || ^5",
+        "codeception/module-asserts": "^2 || ^3",
         "maslosoft/sitcom": "^1|^2|^3",
         "maslosoft/zamm": "^1|^2|^3"
     },

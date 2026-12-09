@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "824f06e0ed0554e927d19afb6567342b",
+    "content-hash": "68e07ac9eebf4a035ac1b75816c12cd8",
     "packages": [
         {
             "name": "maslosoft/addendum",

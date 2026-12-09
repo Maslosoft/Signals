@@ -1,0 +1,31 @@
+name: Tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+          extensions: curl, dom, mbstring, xml, xmlwriter
+          coverage: none
+      # Roave also blocks end-of-life PHP runtimes. Composer still checks package advisories.
+      - name: Allow testing on end-of-life PHP
+        if: matrix.php == '7.4' || matrix.php == '8.0' || matrix.php == '8.1'
+        run: composer remove --dev --no-update roave/security-advisories
+      - name: Resolve dependencies for this PHP version
+        run: composer update --prefer-dist --no-interaction --no-progress
+      - name: Run unit tests
+        run: vendor/bin/codecept run unit
